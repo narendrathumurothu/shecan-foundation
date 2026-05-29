@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>She Can Foundation – Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --rose:#e8526a; --plum:#3a1a2e; --cream:#fdf6ee; --muted:#7a5568; --soft:#f3e8f0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--plum); }
+    nav {
+      background: var(--plum); padding: 1rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--rose); font-weight: 900; }
+    .logo span { color: #fff; }
+    nav a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .85rem; }
+    nav a:hover { color: var(--rose); }
+
+    .admin-header { background: linear-gradient(135deg, var(--plum), #5c2a48); padding: 3rem 5%; }
+    .admin-header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #fff; font-weight: 900; }
+    .admin-header p { color: rgba(255,255,255,.6); margin-top: .4rem; }
+    .badge { display: inline-flex; align-items: center; gap: .4rem; background: rgba(232,82,106,.2); border: 1px solid rgba(232,82,106,.4); border-radius: 50px; padding: .3rem .8rem; font-size: .75rem; font-weight: 600; color: var(--rose); margin-bottom: .8rem; }
+
+    .content { padding: 2.5rem 5%; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card { background: #fff; border-radius: 16px; padding: 1.4rem; border: 1px solid rgba(232,82,106,.1); }
+    .stat-card .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--rose); }
+    .stat-card .lbl { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 32px rgba(58,26,46,.08); }
+    thead { background: var(--plum); }
+    thead th { color: rgba(255,255,255,.8); font-size: .78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 1rem 1.2rem; text-align: left; }
+    tbody tr { border-bottom: 1px solid rgba(232,82,106,.06); transition: background .2s; }
+    tbody tr:hover { background: var(--soft); }
+    tbody td { padding: 1rem 1.2rem; font-size: .88rem; color: var(--plum); vertical-align: top; }
+    tbody td.msg { color: var(--muted); max-width: 300px; line-height: 1.5; }
+    .empty { text-align: center; padding: 3rem; color: var(--muted); }
+    .timestamp { font-size: .75rem; color: var(--muted); }
+
+    @media(max-width:700px) { .stats-row{grid-template-columns:1fr;} table{font-size:.78rem;} }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">She<span>Can</span> 🌸</div>
+  <a href="/">← Back to Form</a>
+</nav>
+
+<div class="admin-header">
+  <div class="badge">🔐 Admin Panel</div>
+  <h1>Message Submissions</h1>
+  <p>All contact form submissions from the She Can Foundation website.</p>
+</div>
+
+<div class="content">
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="num">{{ messages | length }}</div>
+      <div class="lbl">Total Submissions</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">{{ messages | selectattr('submitted_at') | list | length }}</div>
+      <div class="lbl">With Timestamps</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">✅</div>
+      <div class="lbl">PostgreSQL Connected</div>
+    </div>
+  </div>
+
+  {% if messages %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Submitted At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for msg in messages %}
+      <tr>
+        <td>{{ msg.id }}</td>
+        <td><strong>{{ msg.name }}</strong></td>
+        <td>{{ msg.email }}</td>
+        <td class="msg">{{ msg.message }}</td>
+        <td class="timestamp">{{ msg.submitted_at.strftime('%d %b %Y, %I:%M %p') if msg.submitted_at else '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    <p style="font-size:2rem">📭</p>
+    <p style="margin-top:.5rem">No submissions yet. Be the first to send a message!</p>
+  </div>
+  {% endif %}
+</div>
+</body>
+</html>

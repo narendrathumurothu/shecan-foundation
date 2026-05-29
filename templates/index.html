@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>She Can Foundation – Contact Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --rose:  #e8526a;
+      --blush: #f9dde2;
+      --cream: #fdf6ee;
+      --plum:  #3a1a2e;
+      --soft:  #f3e8f0;
+      --muted: #7a5568;
+      --gold:  #c9933a;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--plum);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: rgba(253,246,238,.92);
+      backdrop-filter: blur(14px);
+      padding: 1.1rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(232,82,106,.12);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 900; color: var(--rose);
+    }
+    .logo span { color: var(--plum); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* HERO BANNER */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--plum) 0%, #5c2a48 100%);
+      padding: 4rem 5%;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-banner::before {
+      content: '♀'; position: absolute;
+      font-size: 18rem; opacity: .04; color: #fff;
+      right: -40px; top: -40px; line-height: 1;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(232,82,106,.2); border: 1px solid rgba(232,82,106,.4);
+      border-radius: 50px; padding: .4rem 1rem;
+      font-size: .78rem; font-weight: 600; color: var(--rose);
+      margin-bottom: 1.2rem;
+    }
+    .hero-banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff; font-weight: 900; line-height: 1.2;
+    }
+    .hero-banner h1 em { color: var(--rose); font-style: italic; }
+    .hero-banner p {
+      color: rgba(255,255,255,.65);
+      margin-top: .8rem; font-size: 1rem; max-width: 480px; margin-inline: auto;
+      line-height: 1.7;
+    }
+
+    /* FORM SECTION */
+    .form-section {
+      max-width: 680px; margin: 0 auto;
+      padding: 4rem 1.5rem 6rem;
+    }
+    .form-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 2.8rem;
+      box-shadow: 0 20px 60px rgba(58,26,46,.1);
+      border: 1px solid rgba(232,82,106,.08);
+      animation: slideUp .6s ease both;
+    }
+    @keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+    .form-header { margin-bottom: 2rem; }
+    .form-header .tag {
+      font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--rose);
+    }
+    .form-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; font-weight: 900; color: var(--plum);
+      margin-top: .3rem;
+    }
+    .form-header p { color: var(--muted); font-size: .92rem; margin-top: .4rem; line-height: 1.6; }
+
+    .form-group { margin-bottom: 1.4rem; }
+    label {
+      display: block;
+      font-size: .82rem; font-weight: 600;
+      color: var(--plum); margin-bottom: .45rem;
+      letter-spacing: .3px;
+    }
+    label .required { color: var(--rose); margin-left: 2px; }
+
+    input, textarea {
+      width: 100%;
+      padding: .85rem 1.1rem;
+      border: 2px solid rgba(58,26,46,.1);
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      color: var(--plum);
+      background: var(--cream);
+      transition: border-color .25s, box-shadow .25s;
+      outline: none;
+      resize: none;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(232,82,106,.1);
+      background: #fff;
+    }
+    input.error, textarea.error {
+      border-color: #e53e3e;
+      box-shadow: 0 0 0 4px rgba(229,62,62,.08);
+    }
+    .field-error {
+      font-size: .78rem; color: #e53e3e;
+      margin-top: .3rem; display: none;
+    }
+    .field-error.show { display: block; }
+
+    textarea { min-height: 130px; }
+
+    .char-count {
+      text-align: right; font-size: .72rem;
+      color: var(--muted); margin-top: .25rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--rose); color: #fff;
+      border: none; border-radius: 14px;
+      padding: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.02rem; font-weight: 700;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s, background .25s;
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      margin-top: .5rem;
+    }
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(232,82,106,.4);
+    }
+    .submit-btn:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+
+    /* Spinner */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    .spinner.show { display: block; }
+    @keyframes spin { to{transform:rotate(360deg)} }
+
+    /* SUCCESS */
+    .success-card {
+      display: none;
+      background: linear-gradient(135deg, #fff 0%, var(--soft) 100%);
+      border-radius: 28px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(58,26,46,.1);
+      border: 1px solid rgba(232,82,106,.15);
+      animation: successPop .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .success-card.show { display: block; }
+    @keyframes successPop { from{opacity:0;transform:scale(.85)} to{opacity:1;transform:scale(1)} }
+
+    .success-icon {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--rose), #c9365a);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; margin: 0 auto 1.5rem;
+      box-shadow: 0 12px 32px rgba(232,82,106,.35);
+    }
+    .success-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; color: var(--plum); font-weight: 900;
+    }
+    .success-card p {
+      color: var(--muted); margin-top: .6rem;
+      font-size: .95rem; line-height: 1.7;
+    }
+    .success-card .ref-id {
+      display: inline-block;
+      background: var(--soft); border: 1px solid rgba(232,82,106,.2);
+      border-radius: 8px; padding: .4rem .9rem;
+      font-size: .82rem; font-weight: 600; color: var(--rose);
+      margin-top: 1rem;
+    }
+    .reset-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      margin-top: 1.8rem;
+      background: transparent; color: var(--plum);
+      border: 2px solid rgba(58,26,46,.15);
+      border-radius: 50px; padding: .65rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem; font-weight: 600;
+      cursor: pointer; transition: border-color .25s, color .25s;
+    }
+    .reset-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+    /* FOOTER */
+    footer {
+      background: var(--plum); color: rgba(255,255,255,.6);
+      text-align: center; padding: 2rem;
+      font-size: .82rem;
+    }
+    footer strong { color: var(--rose); }
+
+    @media (max-width: 560px) {
+      .form-card { padding: 1.8rem 1.3rem; }
+      nav .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">She<span>Can</span> 🌸</div>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/messages">📋 Admin</a></li>
+  </ul>
+</nav>
+
+<div class="hero-banner">
+  <div class="hero-badge">✦ She Can Foundation</div>
+  <h1>Get In <em>Touch</em> With Us</h1>
+  <p>Have a question, want to volunteer, or simply want to say hello? We'd love to hear from you.</p>
+</div>
+
+<div class="form-section">
+
+  <!-- Contact Form -->
+  <div class="form-card" id="formCard">
+    <div class="form-header">
+      <div class="tag">Contact Us</div>
+      <h2>Send Us a Message</h2>
+      <p>Fill in the details below and we'll get back to you as soon as possible.</p>
+    </div>
+
+    <form id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="name">Full Name <span class="required">*</span></label>
+        <input type="text" id="name" name="name" placeholder="e.g. Narendra Thumurothu" maxlength="100"/>
+        <div class="field-error" id="nameError">Please enter your full name (min 2 characters).</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address <span class="required">*</span></label>
+        <input type="email" id="email" name="email" placeholder="e.g. narendra@email.com" maxlength="150"/>
+        <div class="field-error" id="emailError">Please enter a valid email address.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your Message <span class="required">*</span></label>
+        <textarea id="message" name="message" placeholder="Write your message here..." maxlength="1000"></textarea>
+        <div class="char-count"><span id="charCount">0</span> / 1000</div>
+        <div class="field-error" id="messageError">Message must be at least 10 characters.</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span id="btnText">Send Message ✦</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+    </form>
+  </div>
+
+  <!-- Success Card -->
+  <div class="success-card" id="successCard">
+    <div class="success-icon">🎉</div>
+    <h2>Form Submitted Successfully!</h2>
+    <p>Thank you for reaching out to <strong>She Can Foundation</strong>. We've received your message and will get back to you soon.</p>
+    <div class="ref-id" id="refId">Reference ID: #--</div>
+    <br/>
+    <button class="reset-btn" onclick="resetForm()">← Send Another Message</button>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 <strong>She Can Foundation</strong> — Empowering Women, Changing Lives 🌸</p>
+</footer>
+
+<script>
+  // Char counter
+  const messageEl = document.getElementById('message');
+  const charCount = document.getElementById('charCount');
+  messageEl.addEventListener('input', () => {
+    charCount.textContent = messageEl.value.length;
+  });
+
+  // Validation helpers
+  function setError(inputId, errorId, show) {
+    const input = document.getElementById(inputId);
+    const err   = document.getElementById(errorId);
+    input.classList.toggle('error', show);
+    err.classList.toggle('show', show);
+    return show;
+  }
+
+  function validateForm() {
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    let valid = true;
+    if (setError('name', 'nameError', name.length < 2)) valid = false;
+    if (setError('email', 'emailError', !email.includes('@') || !email.includes('.'))) valid = false;
+    if (setError('message', 'messageError', message.length < 10)) valid = false;
+    return valid;
+  }
+
+  // Clear error on input
+  ['name','email','message'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.getElementById(id).classList.remove('error');
+      document.getElementById(id + 'Error').classList.remove('show');
+    });
+  });
+
+  // Form submit
+  document.getElementById('contactForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    const btn     = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const spinner = document.getElementById('spinner');
+
+    btn.disabled = true;
+    btnText.textContent = 'Sending...';
+    spinner.classList.add('show');
+
+    const formData = new FormData(e.target);
+
+    try {
+      const res = await fetch('/submit', { method: 'POST', body: formData });
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        document.getElementById('refId').textContent = `Reference ID: #${data.id}`;
+        document.getElementById('formCard').style.display = 'none';
+        document.getElementById('successCard').classList.add('show');
+      } else {
+        alert(data.detail || 'Something went wrong. Please try again.');
+      }
+    } catch (err) {
+      alert('Network error. Please check your connection.');
+    } finally {
+      btn.disabled = false;
+      btnText.textContent = 'Send Message ✦';
+      spinner.classList.remove('show');
+    }
+  });
+
+  function resetForm() {
+    document.getElementById('contactForm').reset();
+    charCount.textContent = '0';
+    document.getElementById('successCard').classList.remove('show');
+    document.getElementById('formCard').style.display = 'block';
+  }
+</script>
+</body>
+</html>
